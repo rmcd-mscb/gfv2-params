@@ -264,7 +264,14 @@ These are hard-won; violating them silently corrupts outputs.
   total Signal-A collapse still clears a count-based floor while ~75% of the
   demoted area silently vanishes. The same both-ends contract applies to
   `min_onstream_comids`, the floor on the `segment_wbody` COMID count (gfv2
-  30000 against 48,529 measured; oregon 500 against 770).
+  30000 against **48,299** measured; oregon 500 against 770). That CONUS figure
+  is the row count of the builder's own `segment_waterbody_comids.parquet`, and
+  it is what the floor is actually checked against. It is **not** the 48,529
+  that `scripts/diagnose/ab_segment_vs_nhd_onstream.py` reported pre-rollout and
+  that this file quoted until 2026-09-20 — measure the parquet, don't quote the
+  diagnostic. (48,299 is identical on gfv2_dev and gfv2r2, with zero COMIDs
+  unique to either, despite their `nsegment` layers differing by 29 features and
+  869 km of total length.)
 - **On-stream waterbodies are traversal barriers in `routing`.** Land upslope
   of an on-stream (non-dprst) waterbody is captured by that waterbody's
   stream/lake routing and must not be attributed to a downstream depression —
