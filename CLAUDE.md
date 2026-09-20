@@ -323,6 +323,28 @@ These are hard-won; violating them silently corrupts outputs.
   any other fabric use `threshold_mode: percentile` in
   `configs/depstor/depstor_rasters.yml` with `twi_raster` pointing at
   `twi_hydrodem.vrt` and run the `twi_reference` shared-raster step first.
+  **`carea_max`/`smidx_coef` also move whenever the on-stream classifier moves**
+  — `carea_map` reads `perv_binary` and `onstream_binary` per cell, so a
+  classifier change propagates into both. If they shift after a depstor rebuild,
+  that is the cause; do **not** go looking at `land_mask`, `vpu_id` or the
+  fabric-bounds FDR clip first. All three were ruled out on 2026-09-20 (land mask
+  identical across gfv2/gfv2_dev/gfv2r2, `vpu_id` byte-identical gfv2 vs
+  gfv2_dev, both FDR VRTs the same size and transform), and `carea_map.py` has
+  not changed since 2026-05-23.
+- **Attribute a CONUS depstor delta to the CLASSIFIER before the fabric.** The
+  gfv2 (2026-07-15, last NHD-classifier product) → gfv2r2 (2026-09-19, first
+  complete segment-driven product) deltas — `dprst_frac` +60.8%,
+  `sro_to_dprst_perv` +100.2%, `sro_to_dprst_imperv` +92.7%, `carea_max` -2.5%,
+  `smidx_coef` -8.5% — are **entirely PR #187**, not the new single-geopackage
+  fabric. `gfv2_dev` is the control that proves it: same gfv2 fabric (its
+  `hru_id.tif` is byte-identical to gfv2's), new classifier, built 2026-07-25.
+  In a 10k×10k Great-Salt-Lake window `gfv2_dev` and `gfv2r2` are cell-for-cell
+  EQUAL on every depstor raster (exact integer counts: onstream, connected_wbody,
+  dprst, perv, drains_to_dprst, both carea layers), while gfv2 → gfv2_dev moves
+  every one of them. The one-glance test for which classifier built a product:
+  an NHD-era `depstor_rasters/` has **no `segment_waterbody_comids.parquet`**.
+  Note `gfv2_dev` is NOT a baseline *product* — its `params/merged/` holds only
+  `slope` and `ssflux`, and it has no `dprst_depth.tif`.
 - **gdptools' `masked_mean` returns `0.0`, NOT NaN, for a polygon whose source
   cells are all fill** — so "outside the source's domain" is indistinguishable
   from "genuinely zero" in the aggregated output. For SNODAS this means an HRU
