@@ -3,7 +3,7 @@
 #
 #   docs/0b_TB_depr_stor.py  -- the original ArcPy depression-storage script. It is
 #     the authoritative record of the legacy behaviour that depstor_builders/
-#     reproduces, and CLAUDE.md cites it by line number (e.g. `:214` for the
+#     reproduces, and docs/gotchas-depstor.md cites it by line number (e.g. `:214` for the
 #     Con(rSro == hru) same-HRU rule, `:220-312` for the clamp-to-one convention).
 #     Reformatting it would break those cites and make it a less faithful copy;
 #     its 17 ruff findings (bare excepts, ArcPy globals ruff cannot see) are

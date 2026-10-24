@@ -5,10 +5,10 @@
 This file (`.amazonq/rules/workflow.md`) and `CLAUDE.md` are kept in sync:
 - **This file** is the single source of truth for the issue+PR workflow,
   completed/upcoming issues, and repo facts (pixi tasks, CI, branch conventions).
-- **`CLAUDE.md`** holds deep architectural gotchas and code conventions that
-  are too detailed for this file.
+- **`CLAUDE.md`** holds code conventions; `docs/gotchas-depstor.md` and
+  `docs/gotchas-products.md` hold the deep architectural gotchas, too detailed for this file.
 - When either is updated, sync the other. Completed issues and new pixi tasks
-  belong in both; architectural detail belongs only in `CLAUDE.md`.
+  belong in both; architectural detail belongs only in the `docs/gotchas-*.md` files.
 
 ## Issue + PR workflow
 
@@ -46,7 +46,7 @@ the framing had expired.
 
 Checks that catch this cheaply:
 
-1. Read the builder the issue targets **as it exists now**, plus CLAUDE.md's
+1. Read the builder the issue targets **as it exists now**, plus the `docs/gotchas-*.md`
    bullet for that subsystem — those bullets record *rejected designs*, which is
    what a stale issue most often re-proposes. Tells: "considered and rejected",
    "deliberately narrower than", "do NOT restore".
@@ -91,7 +91,7 @@ Configuration (CFG-*), Code Quality (CODE-*), Hygiene (HYG-*), Architecture (ARC
   log10 area-weighted-mean aggregation + a new fabric-wide reduce step for
   normalisation (map/reduce split via `MERGE_REDUCERS`). See
   `docs/superpowers/specs/2026-08-10-ssflux-normalisation-design.md` and
-  CLAUDE.md's `k_perm` gotcha for the architectural detail.
+  `docs/gotchas-products.md`'s `k_perm` gotcha for the architectural detail.
 - #215 / #218 (product staleness) — WITHDRAWN, deliberately. Two tools that tried to
   DETECT which products were out of date were built and then withdrawn: both inferred a
   semantic fact from mtimes and git dates across per-batch stages, in-place fill rewrites,
@@ -105,7 +105,7 @@ Configuration (CFG-*), Code Quality (CODE-*), Hygiene (HYG-*), Architecture (ARC
   parts done**, PR not yet opened/merged. Part 1, on
   `fix/dprst-depth-read-padded-223`: 3DEP windowed reads near a tile edge
   could silently misregister or crash; reads now clip-and-pad, and every
-  3DEP read carries an HTTP timeout/retry. See CLAUDE.md's `read_padded`
+  3DEP read carries an HTTP timeout/retry. See `docs/gotchas-depstor.md`'s `read_padded`
   gotcha for the mechanism. Part 2, on `feat/dprst-depth-tile-inventory-223`:
   tile assignment used a convex-hull WESM footprint index that invented
   coverage a project never flew (51.6% of gfv2r2 polygons hit a slow
@@ -113,7 +113,7 @@ Configuration (CFG-*), Code Quality (CODE-*), Hygiene (HYG-*), Architecture (ARC
   with a real staged 3DEP tile inventory (`gfv2_params.dprst_depth.inventory`,
   `input/3dep/dem_1m_tile_inventory.parquet`) and per-polygon ranked
   candidate tile sets (`sources.tag_and_assign`), with threaded per-tile-set
-  compute (`compute.run_batch`). See CLAUDE.md's "dprst_depth sources come
+  compute (`compute.run_batch`). See `docs/gotchas-depstor.md`'s "dprst_depth sources come
   from the staged real 3DEP tile inventory" gotcha for the mechanism, and
   `docs/superpowers/plans/2026-09-19-dprst-depth-real-tile-inventory.md` for
   the full design. Do not merge before CI is green and a tjc smoke-run
@@ -155,7 +155,7 @@ Configuration (CFG-*), Code Quality (CODE-*), Hygiene (HYG-*), Architecture (ARC
 - Do not run pytest on the HPC login node
 - `sbatch slurm_batch/ab_drains_to_dprst.batch [VPU] [FABRIC]` — the #147 FDR
   A/B (production vs fill vs breach) on one VPU; defaults VPU 16 / gfv2_dev.
-  Already run; result recorded in CLAUDE.md's FDR bullet (production ≈ breach,
+  Already run; result recorded in `docs/gotchas-depstor.md`'s FDR bullet (production ≈ breach,
   so do not swap the FDR chasing contributing-area magnitude)
 - Environment: pixi (`pyproject.toml`); SLURM batches use `pixi run --as-is`
 - `pixi run data-root` — prints `data_root` from base_config.yml (added PR #194)

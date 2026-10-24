@@ -106,6 +106,8 @@ nav:
       - Adding a fabric: adding-a-fabric.md
       - Adding a parameter: ADDING_A_PARAMETER.md
       - Python patterns: python-patterns.md
+      - Depression-storage gotchas: gotchas-depstor.md
+      - Aggregation, config and product rules: gotchas-products.md
   - Pipeline reference:
       - Depstor classification reference: depstor_classification_reference.md
       - dprst_depth_avg reference: dprst_depth_avg_reference.md
