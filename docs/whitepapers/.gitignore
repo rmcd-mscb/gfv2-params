@@ -1,0 +1,9 @@
+# Quarto render output and caches. `_freeze/` IS committed: it stores executed
+# cell results so the prose can be re-rendered without the data root.
+_output/
+.quarto/
+*_files/
+dprst_depth/_data/
+
+/.quarto/
+**/*.quarto_ipynb

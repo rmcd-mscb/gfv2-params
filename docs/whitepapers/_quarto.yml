@@ -1,0 +1,27 @@
+project:
+  type: default
+  output-dir: _output
+  render:
+    - dprst_depth/dprst_depth.qmd
+
+bibliography: references.bib
+
+execute:
+  # Cells read multi-GB products from the data root and 3DEP tiles over the
+  # network, so render on a compute node. `freeze: auto` stores the executed
+  # results under _freeze/ (committed): the prose can then be re-rendered
+  # anywhere, and cells re-run only when their source changes.
+  freeze: auto
+  warning: false
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+    fig-format: png
+    fig-dpi: 110
+    theme: cosmo
