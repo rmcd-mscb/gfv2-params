@@ -1,0 +1,124 @@
+parameter,pywatershed_name,dims,pws_processes,prms_modules,pws_status,origin,track,nhm_v1_dprst_cal,tm6b10_byHRU,tm6b10_byHW_step,tm6b10_snow_only,this_pipeline,todo,hi_default,hi_source
+adjmix_rain,,"nhru, nmonths",Atmosphere,"precip_1sta,precip_laps,precip_dist2,precipitation_hru",consumed,default-constant,T3 default -> calibrated,,Not used,4,*,constant table,,1,Regan
+albset_rna,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.8,Regan
+albset_rnm,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.6,Regan
+albset_sna,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.05,Regan
+albset_snm,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.2,Regan
+carea_max,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,terrain,T2 computed -> calibrated,,Percent,4,,exported,,0.6,Topographic Derivatives 1.1
+cecn_coef,,"nhru, nmonths",Snow,snowcomp,consumed,default-constant,T3 default -> calibrated,,Not used,3,,constant table,,5,Regan
+cov_type,,nhru,"Canopy,Snow,Soilzone",basin,consumed,landcover,T1 computed-final,,,,,exported,,3,Spatial Data Layers 1.1
+covden_sum,,nhru,"Canopy,Snow",basin,consumed,landcover,T1 computed-final,,,,,exported,,0.5,Spatial Data Layers 1.1
+covden_win,,nhru,"Canopy,Snow",basin,consumed,landcover,T1 computed-final,,,,,exported,,0.5,Spatial Data Layers 1.1
+dday_intcp,,"nhru, nmonths",Atmosphere,ddsolrad,consumed,climate-solved,T1 computed-final,,,,,NOT PRODUCED,,-40,Regan
+dday_slope,,"nhru, nmonths",Atmosphere,ddsolrad,consumed,climate-solved,T1 computed-final,,,,,NOT PRODUCED,,0.4,Regan
+den_init,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.1,Regan
+den_max,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.6,Regan
+dprst_depth_avg,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,hydrography,T1 computed-final,yes,,,,exported,,132,Regan
+dprst_et_coef,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,default-constant,T4 default-fixed,yes,,,,constant table,investigate: ET adjustment on depression water surface; no data baseline yet,1,Regan
+dprst_flow_coef,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,geology,T1 computed-final,yes,,,,exported,,0.05,Regan
+dprst_frac,,nhru,"Runoff,Soilzone",basin,consumed,hydrography,T1 computed-final,,,,,exported,,0,Topographic Derivatives 1.1
+dprst_frac_init,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,spinup-state,T5 initial-state,,,,,spin-up run,,0.5,Regan
+dprst_frac_open,,nhru,Runoff,basin,consumed,default-constant,T4 default-fixed,,,,,constant table,,1,Regan
+dprst_seep_rate_close,dprst_seep_rate_clos,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,geology,T1 computed-final,yes,,,,NOT PRODUCED,"TM 6-B9: set equal to dprst_seep_rate_open (trivial copy, not yet exported)",0.02,Topographic Derivatives 1.1
+dprst_seep_rate_open,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,geology,T1 computed-final,yes,,,,exported,,0.02,Topographic Derivatives 1.1
+elev_units,,one,-,basin,not consumed by any pywatershed Process,control,T6 control,,,,,constant table,,0,Regan
+emis_noppt,,nhru,Snow,snowcomp,consumed,default-constant,T3 default -> calibrated,,Not used,4,*,constant table,,0.757,Regan
+epan_coef,,"nhru, nmonths",-,intcp,not consumed by any pywatershed Process,default-constant,T4 default-fixed,,,,,constant table,,1,Regan
+fastcoef_lin,,nhru,Soilzone,soilzone,consumed,geology,T2 computed -> calibrated,,Percent,3,,exported,,0.1,Spatial Data Layers 1.1
+fastcoef_sq,,nhru,Soilzone,soilzone,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.8,Regan
+freeh2o_cap,,nhru,Snow,snowcomp,consumed,default-constant,T3 default -> calibrated,,Range,4,,constant table,,0.05,Regan
+gwflow_coef,,nhru,Groundwater,gwflow,consumed,geology,T2 computed -> calibrated,,Percent,3,,exported,,0.015,Spatial Data Layers 1.1
+gwsink_coef,,nhru,Groundwater,gwflow,consumed,default-constant,T4 default-fixed,,,,,constant table,,0,Regan
+gwstor_init,,nhru,Groundwater,gwflow,consumed,spinup-state,T5 initial-state,,,,,spin-up run,,2,Regan
+gwstor_min,,nhru,Groundwater,gwflow,"inert: declared by PRMSGroundwater, never read",default-constant,T4 default-fixed,,,,,constant table,,0,Regan
+hru_area,,nhru,"Atmosphere,Channel,Groundwater,Runoff,Soilzone,SolarGeometry","basin,convert_params",consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,1,GV1.1
+hru_aspect,,nhru,"Atmosphere,SolarGeometry",basin,consumed,terrain,T1 computed-final,,,,,exported,,0,Topographic Derivatives 1.1
+hru_deplcrv,,nhru,Snow,snowcomp,consumed,climate-solved,T1 computed-final,,,,,exported,,1,Spatial Data Layers 1.1
+hru_elev,,nhru,-,basin,not consumed by any pywatershed Process,terrain,T1 computed-final,,,,,exported,,0,HI
+hru_lat,,nhru,"Atmosphere,SolarGeometry",basin,consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,40,HI
+hru_lon,,nhru,-,basin,not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,-105,HI
+hru_percent_imperv,,nhru,"Runoff,Soilzone",basin,consumed,landcover,T1 computed-final,,,,,exported,,0,Spatial Data Layers 1.1
+hru_segment_nhm,,nhru,-,"routing,streamflow,strmflow_in_out,muskingum",not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,0,GV1.1
+hru_slope,,nhru,"Atmosphere,SolarGeometry",basin,consumed,terrain,T1 computed-final,,,,,exported,,0,Topographic Derivatives 1.1
+hru_type,,nhru,"Runoff,Snow,Soilzone",basin,consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,1,Regan
+imperv_stor_max,,nhru,Runoff,"srunoff,srunoff_area,srunoff_smidx",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.05,Regan
+jh_coef,,"nhru, nmonths",Atmosphere,potet_jh,consumed,climate-solved,T2 computed -> calibrated,,Percent,Not used,,NOT PRODUCED,,0.014,Regan
+jh_coef_hru,,nhru,Atmosphere,potet_jh,consumed,climate-solved,T1 computed-final,,,,,NOT PRODUCED,,13,Topographic Derivatives 1.1
+K_coef,,nsegment,-,"routing,streamflow,muskingum,muskingum_mann",not consumed by any pywatershed Process,runtime-derived,T7 runtime-derived,,,,,pywatershed computes,,1,Regan
+mann_n,,nsegment,Channel,"muskingum_mann,mizuroute",consumed,default-constant,T3 default -> calibrated,,Not used,4,,constant table,,0.04,Regan
+melt_force,,nhru,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,140,Regan
+melt_look,,nhru,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,90,Regan
+nhm_id,,nhru,-,"basin,setup_param,nhru_summary",not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,1,GV1.1
+nhm_seg,,nsegment,-,"basin,setup_param,nsegment_summary",not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,0,GV1.1
+obsin_segment,,nsegment,Channel,"routing,streamflow,muskingum","inert: declared; `todo` in PRMSChannel, flow replacement not implemented",control,T6 control,,,,,constant table,,0,Regan
+obsout_segment,,nsegment,Channel,"routing,streamflow,muskingum","inert: declared; `todo` in PRMSChannel, flow replacement not implemented",control,T6 control,,,,,constant table,,0,Regan
+op_flow_thres,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,hydrography,T1 computed-final,yes,,,,exported,,1,Regan
+outlet_sta,,one,-,basin_sum,not consumed by any pywatershed Process,control,T6 control,,,,,constant table,,0,Regan
+poi_gage_id,,npoigages,-,"basin,prms_summary",not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,NA,GV1.1
+poi_gage_segment,,npoigages,-,"basin,prms_summary",not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,0,GV1.1
+poi_type,,npoigages,-,basin,not consumed by any pywatershed Process,fabric,T0 fabric-fixed,,,,,fabric gpkg,,1,GV1.1
+potet_sublim,,nhru,"Canopy,Snow",snowcomp,consumed,default-constant,T3 default -> calibrated,,Not used,4,*,constant table,,0.5,Regan
+ppt_rad_adj,,"nhru, nmonths",Atmosphere,"ccsolrad,ddsolrad,solar_radiation_hru",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.02,Regan
+precip_units,,one,-,"precip_1sta,precip_laps,precip_dist2,precipitation_hru",not consumed by any pywatershed Process,control,T6 control,,,,,constant table,,0,Regan
+pref_flow_den,,nhru,Soilzone,soilzone,consumed,default-constant,T4 default-fixed,,,,,constant table,,0,Regan
+print_freq,,one,-,basin_sum,not consumed by any pywatershed Process,control,T6 control,,,,,constant table,,3,Regan
+print_type,,one,-,basin_sum,not consumed by any pywatershed Process,control,T6 control,,,,,constant table,,1,Regan
+rad_trncf,,nhru,Snow,snowcomp,consumed,landcover,T2 computed -> calibrated,,Percent,4,*,exported,,0.5,Spatial Data Layers 1.1
+radadj_intcp,,"nhru, nmonths",Atmosphere,ddsolrad,consumed,default-constant,T4 default-fixed,,,,,constant table,,1,Regan
+radadj_slope,,"nhru, nmonths",Atmosphere,ddsolrad,consumed,default-constant,T4 default-fixed,,,,,constant table,,0,Regan
+radj_sppt,,nhru,"Atmosphere,SolarGeometry","ccsolrad,ddsolrad,solar_radiation_hru",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.44,Regan
+radj_wppt,,nhru,"Atmosphere,SolarGeometry","ccsolrad,ddsolrad,solar_radiation_hru",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.5,Regan
+radmax,,"nhru, nmonths",Atmosphere,"ccsolrad,ddsolrad,solar_radiation_hru",consumed,default-constant,T3 default -> calibrated,,Range,3,,constant table,,0.8,Regan
+rain_cbh_adj,,"nhru, nmonths",Atmosphere,precipitation_hru,consumed,default-constant,T3 default -> calibrated,,Range,1,,constant table,,1,Regan
+runoff_units,,one,-,obs,not consumed by any pywatershed Process,control,T6 control,,,,,constant table,,0,Regan
+sat_threshold,,nhru,Soilzone,"soilzone,convert_params",consumed,default-constant,T4 default-fixed,,,,,constant table,,999,Regan
+seg_depth,,nsegment,Channel,muskingum_mann,consumed,segment-hydraulics,T1 computed-final,,,,,NOT PRODUCED,,1,Regan
+seg_length,,nsegment,Channel,"strmflow,muskingum_mann,mizuroute,stream_temp",consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,1000,GV1.1
+seg_slope,,nsegment,Channel,"strmflow,muskingum_mann,mizuroute,stream_temp",consumed,terrain,T1 computed-final,,,,,NOT PRODUCED,,0.32319,Topographic Data Layer 1.1
+segment_flow_init,,nsegment,Channel,"muskingum,muskingum_lake,muskingum_mann",consumed,spinup-state,T5 initial-state,,,,,spin-up run,,0,Regan
+segment_type,,nsegment,Channel,"routing,streamflow,muskingum",consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,0,Regan
+settle_const,,one,Snow,snowcomp,consumed,default-constant,T4 default-fixed,,,,,constant table,,0.1,Regan
+slowcoef_lin,,nhru,Soilzone,soilzone,consumed,geology,T1 computed-final,,,,,exported,,0.015,Spatial Data Layers 1.1
+slowcoef_sq,,nhru,Soilzone,soilzone,consumed,default-constant,T3 default -> calibrated,,Range,2,,constant table,,0.1,Regan
+smidx_coef,,nhru,Runoff,"srunoff,srunoff_smidx",consumed,terrain,T2 computed -> calibrated,,Not used,4,,exported,,0.005,Topographic Derivatives 1.1
+smidx_exp,,nhru,Runoff,"srunoff,srunoff_smidx",consumed,climate-solved,T1 computed-final,,,,,NOT PRODUCED,,0.3,Regan
+snarea_curve,,ndeplval,Snow,snowcomp,consumed,climate-solved,T2 computed -> calibrated,,Range,Not used,,exported,,1,Spatial Data Layers 1.1
+snarea_thresh,,nhru,Snow,snowcomp,consumed,climate-solved,T1 computed-final,,,,,exported,,50,Topographic Derivatives 1.1
+snow_cbh_adj,,"nhru, nmonths",Atmosphere,precipitation_hru,consumed,default-constant,T3 default -> calibrated,,Range,1,*,constant table,,1,Regan
+snow_intcp,,nhru,Canopy,intcp,consumed,landcover,T1 computed-final,,,,,exported,,0.1,Topographic Derivatives 1.1
+snowinfil_max,,nhru,Runoff,"srunoff,srunoff_area,srunoff_smidx",consumed,default-constant,T3 default -> calibrated,,Not used,4,*,constant table,,2,Regan
+snowpack_init,,nhru,Snow,snowcomp,consumed,spinup-state,T5 initial-state,,,,,spin-up run,,0,Regan
+soil_moist_init_frac,,nhru,Soilzone,"soilzone,convert_params",consumed,spinup-state,T5 initial-state,,,,,spin-up run,,0,Regan
+soil_moist_max,,nhru,"Runoff,Soilzone","soilzone,convert_params",consumed,soils,T2 computed -> calibrated,,Percent,3,,exported,,2,"Spatial Data Layers 1.1, Topographic Data Layer 1.1"
+soil_rechr_init_frac,,nhru,Soilzone,"soilzone,convert_params",consumed,spinup-state,T5 initial-state,,,,,spin-up run,,0,Regan
+soil_rechr_max_frac,,nhru,Soilzone,"soilzone,convert_params",consumed,soils,T2 computed -> calibrated,,Percent,1,,NOT PRODUCED,,1,Regan
+soil_type,,nhru,Soilzone,soilzone,consumed,soils,T1 computed-final,,,,,exported,,2,Spatial Data Layers 1.1
+soil2gw_max,,nhru,Soilzone,soilzone,consumed,geology,T2 computed -> calibrated,,Percent,2,,exported,,0,Spatial Data Layers 1.1
+srain_intcp,,nhru,Canopy,intcp,consumed,landcover,T1 computed-final,,,,,exported,,0.1,Spatial Data Layers 1.1
+sro_to_dprst_imperv,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,hydrography,T1 computed-final,,,,,exported,,0.2,"Spatial Data Layers 1.1, Topographic Data Layer 1.1"
+sro_to_dprst_perv,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,hydrography,T1 computed-final,,,,,exported,,0.2,"Spatial Data Layers 1.1, Topographic Data Layer 1.1"
+ssr2gw_exp,,nhru,Soilzone,soilzone,consumed,default-constant,T3 default -> calibrated,,Not used,4,,constant table,,1,Regan
+ssr2gw_rate,,nhru,Soilzone,soilzone,consumed,geology,T2 computed -> calibrated,,Not used,4,,exported,,0.1,Spatial Data Layers 1.1
+ssstor_init_frac,,nhru,Soilzone,"soilzone,convert_params",consumed,spinup-state,T5 initial-state,,,,,spin-up run,,0,Regan
+temp_units,,one,Atmosphere,"temp_1sta,temp_laps,temp_dist2,temperature_hru",consumed,control,T6 control,,,,,constant table,,0,Regan
+tmax_allrain_offset,,"nhru, nmonths",Atmosphere,"precip_1sta,precip_laps,precip_dist2,precipitation_hru,convert_params",consumed,climate-solved,T2 computed -> calibrated,,Percent,4,*,NOT PRODUCED,,1,Regan
+tmax_allsnow,,"nhru, nmonths","Atmosphere,Snow","precip_1sta,precip_laps,precip_dist2,precipitation_hru,convert_params",consumed,climate-solved,T2 computed -> calibrated,,Percent,4,*,NOT PRODUCED,,32,Regan
+tmax_cbh_adj,,"nhru, nmonths",Atmosphere,temperature_hru,consumed,default-constant,T3 default -> calibrated,,Range,4,,constant table,,0,Regan
+tmax_index,,"nhru, nmonths",Atmosphere,ddsolrad,consumed,default-constant,T4 default-fixed,,,,,constant table,,50,Regan
+tmin_cbh_adj,,"nhru, nmonths",Atmosphere,temperature_hru,consumed,default-constant,T3 default -> calibrated,,Range,4,,constant table,,0,Regan
+to_segment,tosegment,nsegment,Channel,"routing,streamflow,strmflow_in_out,muskingum",consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,0,GV1.1
+transp_beg,,nhru,Atmosphere,transp_tindex,consumed,default-constant,T4 default-fixed,,,,,constant table,,1,Regan
+transp_end,,nhru,Atmosphere,transp_tindex,consumed,default-constant,T4 default-fixed,,,,,constant table,,13,Regan
+transp_tmax,,nhru,Atmosphere,transp_tindex,consumed,default-constant,T4 default-fixed,,,,,constant table,,1,Regan
+tstorm_mo,,"nhru, nmonths",Snow,snowcomp,consumed,climate-solved,T1 computed-final,,,,,NOT PRODUCED,,0,Regan
+va_clos_exp,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.001,Regan
+va_open_exp,,nhru,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.001,Regan
+wrain_intcp,,nhru,Canopy,intcp,consumed,landcover,T1 computed-final,,,,,exported,,0.1,Spatial Data Layers 1.1
+x_coef,,nsegment,Channel,"routing,streamflow,muskingum,muksingum_mann",consumed,default-constant,T4 default-fixed,,,,,constant table,,0.2,Regan
+dprst_seep_rate_clos,,pws-only,Runoff,"srunoff,srunoff_smidx,srunoff_carea",consumed,geology,T1 computed-final,yes,,,,NOT PRODUCED,"TM 6-B9: set equal to dprst_seep_rate_open (trivial copy, not yet exported)",,pywatershed only
+hru_segment,,pws-only,Channel,"routing,streamflow,strmflow_in_out,muskingum",consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,,pywatershed only
+tosegment,,pws-only,Channel,"routing,streamflow,strmflow_in_out,muskingum",consumed,fabric,T0 fabric-fixed,,,,,fabric gpkg,,,pywatershed only
+tosegment_nhm,,pws-only,Channel,setup_param,"inert: declared by PRMSChannel, never read (tosegment is what routes)",fabric,T0 fabric-fixed,,,,,fabric gpkg,,,pywatershed only
+pref_flow_infil_frac,,pws-only,Soilzone,soilzone,consumed,default-constant,T4 default-fixed,,,,,constant table,,,pywatershed only
+hru_in_to_cf,,pws-only,"Groundwater,Runoff,Soilzone",-,consumed,runtime-derived,T7 runtime-derived,,,,,pywatershed computes,,,pywatershed only
+doy,,pws-only,"Atmosphere,Snow,SolarGeometry",-,consumed,runtime-derived,T7 runtime-derived,,,,,pywatershed computes,,,pywatershed only
